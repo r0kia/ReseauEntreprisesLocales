@@ -1,0 +1,45 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Entreprise.IndexModel
+@{
+    ViewData["Title"] = "Dashboard Entreprise";
+}
+
+<div class="container mt-4">
+    <h1>⚡ Bienvenue, @Model.Name</h1>
+    <p>@Model.Description</p>
+
+    <div class="d-flex gap-3 mt-3">
+        <a asp-page="/Entreprise/Annonce" asp-route-EntrepriseId="@Model.Id" class="btn btn-primary">
+            Gérer mes annonces
+        </a>
+        <a asp-page="/Entreprise/Services" asp-route-Id="@Model.Id" class="btn btn-success">
+            Gérer mes services
+        </a>
+
+        <a asp-page="/Entreprise/Employes" asp-route-EntrepriseId="@Model.Id" class="btn btn-warning">
+            Gérer mes employés
+        </a>
+    </div>
+
+    <h3 class="mt-5">Services proposés :</h3>
+    <ul>
+        @foreach (var s in Model.Services)
+        {
+            <li>@s</li>
+        }
+    </ul>
+
+    <h3 class="mt-3">Avis :</h3>
+    <ul>
+        @foreach (var avis in Model.Avis)
+        {
+            <li>@avis</li>
+        }
+    </ul>
+    <!-- 🔹 Bouton Login / Déconnexion -->
+    <div class="d-flex justify-content-end mb-4">
+        <a class="btn btn-primary" asp-page="/Auth/Login">Déconnexion</a>
+    </div>
+
+</div>
+</div>

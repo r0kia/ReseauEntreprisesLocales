@@ -1,0 +1,25 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Annonces.IndexModel
+@{
+    ViewData["Title"] = "Toutes les annonces";
+}
+
+<h1>Toutes les annonces</h1>
+
+@if (!Model.Annonces.Any())
+{
+    <p>Aucune annonce pour le moment.</p>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var a in Model.Annonces)
+        {
+            <a class="list-group-item list-group-item-action">
+                <h5>@a.Titre</h5>
+                <p>@a.Description</p>
+                <small>Publié par : @a.EntrepriseNom</small>
+            </a>
+        }
+    </div>
+}

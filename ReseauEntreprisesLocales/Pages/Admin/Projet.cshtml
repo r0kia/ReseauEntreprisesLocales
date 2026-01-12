@@ -1,0 +1,85 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Admin.ProjetModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gestion des Projets";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">⚙️ Gestion des Projets</h2>
+
+    <!-- Formulaire Ajouter / Modifier -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@((Model.ProjetId.HasValue ? "Modifier" : "Ajouter")) un projet</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="ProjetId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Nom du projet</label>
+                    <input class="form-control" asp-for="Nom" placeholder="Nom du projet" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" asp-for="Description" placeholder="Description du projet" rows="3" required></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    @if (!Model.ProjetId.HasValue)
+                    {
+                        <button type="submit" class="btn btn-success" asp-page-handler="Create">Créer</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-warning" asp-page-handler="Update">Modifier</button>
+                        <a class="btn btn-secondary" href="/Admin/Projet">Annuler</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des projets -->
+    <h3 class="mb-3">Liste des projets</h3>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Projets)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>@p.Nom</td>
+                        <td>@p.Description</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <form method="get">
+                                    <input type="hidden" name="ProjetId" value="@p.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Modifier</button>
+                                </form>
+                                <form method="post" asp-page-handler="Delete">
+                                    <input type="hidden" name="id" value="@p.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce projet ?')">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-page="/Admin/Dashboard" class="btn btn-secondary mt-3">⬅ Retour Dashboard</a>
+</div>

@@ -1,0 +1,75 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.HomePage.IndexModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- Bouton Login directement sur la page -->
+<div class="text-end mb-3">
+    <a class="btn btn-primary" asp-page="/Auth/Login">Login</a>
+</div>
+
+<h1 class="mt-4">Accueil</h1>
+
+<h2>Services</h2>
+<div class="row">
+    @foreach (var s in Model.Services)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-2">
+                <div class="card-body">
+                    <h5 class="card-title">@s.Nom</h5>
+                    <p class="card-text">@s.Description</p>
+                    <p class="card-text"><strong>Prix:</strong> @s.Prix DH</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2>Secteurs</h2>
+<div class="row">
+    @foreach (var sec in Model.Secteurs)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-2">
+                <div class="card-body">
+                    <h5 class="card-title">@sec.Nom</h5>
+                    <p class="card-text">@sec.Description</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2>Zones</h2>
+<div class="row">
+    @foreach (var z in Model.Zones)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm p-2">
+                <div class="card-body">
+                    <h5 class="card-title">@z.Nom</h5>
+                    <p class="card-text">@z.Ville - @z.Quartier</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2>Avis</h2>
+<div class="row">
+    @foreach (var a in Model.Avis)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-2">
+                <div class="card-body">
+                    <h5 class="card-title">@a.ClientPrenom @a.ClientNom</h5>
+                    <p class="card-text">@a.Commentaire</p>
+                    <p class="card-text"><strong>Note:</strong> @a.Note / 5</p>
+                    <p class="card-text"><small>@a.Date</small></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

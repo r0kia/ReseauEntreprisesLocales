@@ -1,0 +1,38 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Recherche.IndexModel
+@{
+    ViewData["Title"] = "Recherche";
+}
+
+<h1>Recherche Entreprises / Services</h1>
+
+<form method="get">
+    <input type="text" name="searchTerm" placeholder="Nom entreprise ou service" class="form-control" value="@Model.SearchTerm" />
+
+    <select name="zone" class="form-control mt-2">
+        <option value="">Toutes les zones</option>
+        @foreach (var z in Model.Zones)
+        {
+            <option value="@z">@z</option>
+        }
+    </select>
+
+    <select name="secteur" class="form-control mt-2">
+        <option value="">Tous les secteurs</option>
+        @foreach (var s in Model.Secteurs)
+        {
+            <option value="@s">@s</option>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+</form>
+
+<h2>Résultats</h2>
+<ul>
+    @foreach (var ent in Model.Results)
+    {
+        <li><a href="/Entreprise/Details?id=@ent.Id">@ent.Name</a></li>
+    }
+</ul>
+

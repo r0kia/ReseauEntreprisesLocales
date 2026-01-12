@@ -1,0 +1,192 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<div class="container mt-5">
+
+    <!-- 🔹 Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">⚙️ Dashboard Admin</h1>
+        <p class="lead text-muted">Vue d'ensemble du site et gestion rapide des entités.</p>
+    </div>
+
+    <!-- 🔹 Statistiques principales -->
+    <div class="row g-4 mb-5 text-center">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #e3f2fd;">
+                <div class="card-body">
+                    <i class="bi bi-people-fill fs-1 mb-2 text-primary"></i>
+                    <h3 class="text-dark">@Model.NbUsers</h3>
+                    <p class="mb-0 text-secondary">Utilisateurs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #e8f5e9;">
+                <div class="card-body">
+                    <i class="bi bi-building fs-1 mb-2 text-success"></i>
+                    <h3 class="text-dark">@Model.NbEntreprises</h3>
+                    <p class="mb-0 text-secondary">Entreprises</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #fff3e0;">
+                <div class="card-body">
+                    <i class="bi bi-person-badge fs-1 mb-2 text-warning"></i>
+                    <h3 class="text-dark">@Model.NbClients</h3>
+                    <p class="mb-0 text-secondary">Clients</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #ffebee;">
+                <div class="card-body">
+                    <i class="bi bi-person-workspace fs-1 mb-2 text-danger"></i>
+                    <h3 class="text-dark">@Model.NbEmployes</h3>
+                    <p class="mb-0 text-secondary">Employés</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #e1f5fe;">
+                <div class="card-body">
+                    <i class="bi bi-diagram-3 fs-1 mb-2 text-info"></i>
+                    <h3 class="text-dark">@Model.NbSecteurs</h3>
+                    <p class="mb-0 text-secondary">Secteurs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #f3e5f5;">
+                <div class="card-body">
+                    <i class="bi bi-gear fs-1 mb-2 text-purple"></i>
+                    <h3 class="text-dark">@Model.NbServices</h3>
+                    <p class="mb-0 text-secondary">Services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #fffde7;">
+                <div class="card-body">
+                    <i class="bi bi-kanban fs-1 mb-2 text-secondary"></i>
+                    <h3 class="text-dark">@Model.NbProjets</h3>
+                    <p class="mb-0 text-secondary">Projets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #e0f7fa;">
+                <div class="card-body">
+                    <i class="bi bi-geo-alt fs-1 mb-2 text-teal"></i>
+                    <h3 class="text-dark">@Model.NbZones</h3>
+                    <p class="mb-0 text-secondary">Zones</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #fff8e1;">
+                <div class="card-body">
+                    <i class="bi bi-megaphone fs-1 mb-2 text-orange"></i>
+                    <h3 class="text-dark">@Model.NbAnnonces</h3>
+                    <p class="mb-0 text-secondary">Annonces</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #e8f5e9;">
+                <div class="card-body">
+                    <i class="bi bi-chat-dots fs-1 mb-2 text-success"></i>
+                    <h3 class="text-dark">@Model.NbAvis</h3>
+                    <p class="mb-0 text-secondary">Avis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Gestion rapide des entités -->
+    <h2 class="fw-bold mb-3">Gestion rapide des entités</h2>
+    <div class="row g-3 text-center">
+        <div class="col-md-3">
+            <a asp-page="/Admin/Utilisateur" class="btn btn-outline-primary w-100 py-3">Utilisateurs</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Client" class="btn btn-outline-success w-100 py-3">Clients</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Annonce" class="btn btn-outline-warning w-100 py-3">Annonces</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Avis" class="btn btn-outline-info w-100 py-3">Avis</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Employe" class="btn btn-outline-danger w-100 py-3">Employés</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Entreprise" class="btn btn-outline-purple w-100 py-3">Entreprises</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Projet" class="btn btn-outline-secondary w-100 py-3">Projets</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Secteur" class="btn btn-outline-info w-100 py-3">Secteurs</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Service" class="btn btn-outline-teal w-100 py-3">Services</a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-page="/Admin/Zone" class="btn btn-outline-warning w-100 py-3">Zones</a>
+        </div>
+    </div>
+
+    <!-- 🔹 Bouton Login / Déconnexion -->
+    <div class="d-flex justify-content-end mb-4">
+        <a class="btn btn-primary" asp-page="/Auth/Login">Déconnexion</a>
+    </div>
+
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    /* Couleurs douces pour les boutons */
+    .btn-outline-purple {
+        color: #6a1b9a;
+        border-color: #6a1b9a;
+    }
+    .btn-outline-purple:hover {
+        background-color: #6a1b9a;
+        color: white;
+    }
+
+    .btn-outline-teal {
+        color: #00796b;
+        border-color: #00796b;
+    }
+    .btn-outline-teal:hover {
+        background-color: #00796b;
+        color: white;
+    }
+</style>

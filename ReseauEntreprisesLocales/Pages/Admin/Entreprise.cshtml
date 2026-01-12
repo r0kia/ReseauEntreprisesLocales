@@ -1,0 +1,106 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Admin.EntrepriseModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gestion des Entreprises";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">⚙️ Gestion des Entreprises</h2>
+
+    <!-- Formulaire Ajouter / Modifier -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@((Model.EntrepriseId.HasValue ? "Modifier" : "Ajouter")) une entreprise</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="EntrepriseId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input class="form-control" asp-for="Nom" placeholder="Nom de l'entreprise" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" asp-for="Description" placeholder="Description" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input class="form-control" asp-for="Telephone" placeholder="Téléphone" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" asp-for="Email" placeholder="Email" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date de création</label>
+                    <input type="date" class="form-control" asp-for="DateCreation" required />
+                </div>
+
+                <div class="d-flex gap-2">
+                    @if (!Model.EntrepriseId.HasValue)
+                    {
+                        <button type="submit" class="btn btn-success" asp-page-handler="Create">Créer</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-warning" asp-page-handler="Update">Modifier</button>
+                        <a class="btn btn-secondary" href="/Admin/Entreprise">Annuler</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des entreprises -->
+    <h3 class="mb-3">Liste des entreprises</h3>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Date de création</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model.Entreprises)
+                {
+                    <tr>
+                        <td>@e.Id</td>
+                        <td>@e.Nom</td>
+                        <td>@e.Description</td>
+                        <td>@e.Telephone</td>
+                        <td>@e.Email</td>
+                        <td>@e.DateCreation</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <form method="get">
+                                    <input type="hidden" name="EntrepriseId" value="@e.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Modifier</button>
+                                </form>
+                                <form method="post" asp-page-handler="Delete">
+                                    <input type="hidden" name="id" value="@e.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cette entreprise ?')">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-page="/Admin/Dashboard" class="btn btn-secondary mt-3">⬅ Retour Dashboard</a>
+</div>

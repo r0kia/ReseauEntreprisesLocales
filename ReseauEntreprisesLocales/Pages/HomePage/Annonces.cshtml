@@ -1,0 +1,23 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.HomePage.AnnoncesModel
+@{
+    ViewData["Title"] = "Annonces";
+}
+
+<h1>Toutes les annonces</h1>
+
+<div class="row">
+    @foreach (var a in Model.Annonces)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-2">
+                <div class="card-body">
+                    <h5 class="card-title">@a.Titre</h5>
+                    <p class="card-text">@a.Description</p>
+                    <p class="card-text"><strong>Contact:</strong> @a.EmailContact</p>
+                    <p class="card-text"><small>Date: @a.DatePublication</small></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

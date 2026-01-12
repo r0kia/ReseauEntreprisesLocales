@@ -1,0 +1,80 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Entreprise.AnnonceModel
+@{
+    ViewData["Title"] = "Mes Annonces";
+}
+
+<h2>⚡ Mes Annonces</h2>
+
+<!-- Formulaire Ajouter / Modifier -->
+<form method="post">
+    <input type="hidden" asp-for="AnnonceId" />
+    <input type="hidden" asp-for="EntrepriseId" />
+
+    <div class="mb-3">
+        <label>Titre</label>
+        <input class="form-control" asp-for="Titre" required />
+    </div>
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control" asp-for="Description" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Email Contact</label>
+        <input class="form-control" asp-for="EmailContact" required />
+    </div>
+
+    <div class="d-flex gap-2">
+        @if (!Model.AnnonceId.HasValue)
+        {
+            <button type="submit" class="btn btn-success" asp-page-handler="Create">Créer</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-warning" asp-page-handler="Update">Modifier</button>
+            <a asp-page="/Entreprise/Annonce" asp-route-EntrepriseId="@Model.EntrepriseId" class="btn btn-secondary">Annuler</a>
+        }
+    </div>
+</form>
+
+<!-- Liste des annonces -->
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Email</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Annonces)
+        {
+            <tr>
+                <td>@a.Id</td>
+                <td>@a.Titre</td>
+                <td>@a.Description</td>
+                <td>@a.EmailContact</td>
+                <td>@a.DatePublication</td>
+                <td>
+                    <form method="get" style="display:inline;">
+                        <input type="hidden" name="AnnonceId" value="@a.Id" />
+                        <input type="hidden" name="EntrepriseId" value="@Model.EntrepriseId" />
+                        <button type="submit" class="btn btn-sm btn-primary">Modifier</button>
+                    </form>
+                    <form method="post" asp-page-handler="Delete" style="display:inline;">
+                        <input type="hidden" name="id" value="@a.Id" />
+                        <input type="hidden" name="EntrepriseId" value="@Model.EntrepriseId" />
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="/Entreprise/Index" asp-route-Id="@Model.EntrepriseId" class="btn btn-secondary mt-3">
+    ⬅ Retour Dashboard
+</a>

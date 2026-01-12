@@ -1,0 +1,33 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Auth.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- Body centré -->
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 15px;">
+        <div class="card-body">
+            <h2 class="card-title text-center mb-4">Connexion</h2>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" id="email" placeholder="ex: exemple@mail.com" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input asp-for="Password" type="password" class="form-control" id="password" placeholder="••••••••" />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-danger mt-3 text-center">@Model.Error</div>
+                }
+            </form>
+        </div>
+    </div>
+</div>

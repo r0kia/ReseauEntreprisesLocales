@@ -1,0 +1,49 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Client.DashboardModel
+
+@{
+    ViewData["Title"] = "Espace Client";
+}
+
+<div class="container mt-5">
+
+    <h1 class="fw-bold mb-4">👤 Espace Client</h1>
+
+    <p class="text-muted mb-5">
+        Découvrez des entreprises et services qui pourraient vous intéresser.
+    </p>
+
+    <!-- ENTREPRISES -->
+    <h3 class="mb-3">🏢 Entreprises suggérées</h3>
+    <div class="row">
+        @foreach (var e in Model.Entreprises)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@e</h5>
+                        <a class="btn btn-sm btn-outline-primary">
+                            Voir détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- SERVICES -->
+    <h3 class="mt-5 mb-3">🛠️ Services recommandés</h3>
+    <div class="row">
+        @foreach (var s in Model.Services)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <strong>@s</strong>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

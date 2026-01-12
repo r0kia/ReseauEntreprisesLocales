@@ -1,0 +1,63 @@
+/* Container général */
+.list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0;
+}
+
+/* Chaque item de la liste */
+.list-group-item {
+    display: block;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+    /* Hover effect */
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        cursor: pointer;
+    }
+
+    /* Titre de l'annonce */
+    .list-group-item h5 {
+        margin-bottom: 10px;
+        font-size: 1.25rem;
+        color: #007bff; /* Bleu */
+    }
+
+    /* Description */
+    .list-group-item p {
+        margin-bottom: 10px;
+        font-size: 1rem;
+        color: #555;
+    }
+
+    /* Info entreprise */
+    .list-group-item small {
+        color: #888;
+        font-style: italic;
+    }
+
+/* Responsive : les items prennent toute la largeur sur mobile */
+@media (max-width: 768px) {
+    .list-group-item {
+        padding: 15px;
+    }
+
+        .list-group-item h5 {
+            font-size: 1.1rem;
+        }
+
+        .list-group-item p {
+            font-size: 0.95rem;
+        }
+}

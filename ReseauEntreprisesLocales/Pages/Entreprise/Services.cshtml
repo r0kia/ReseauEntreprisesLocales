@@ -1,0 +1,71 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Entreprise.ServicesModel
+@{
+    ViewData["Title"] = "Services Entreprise";
+}
+
+<div class="container mt-4">
+    <h1>⚡ Services de @Model.EntrepriseName</h1>
+
+    <!-- Formulaire ajouter / modifier service -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5>@(Model.ServiceId.HasValue ? "Modifier" : "Ajouter") un service</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="ServiceId" />
+                <div class="mb-3">
+                    <label class="form-label">Nom du service</label>
+                    <input class="form-control" asp-for="Nom" placeholder="Nom du service" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" asp-for="Description" placeholder="Description"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Prix</label>
+                    <input class="form-control" asp-for="Prix" type="number" step="0.01" required />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    @(Model.ServiceId.HasValue ? "Modifier" : "Créer")
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des services -->
+    <h3>Liste des services</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Prix</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Services)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Nom</td>
+                    <td>@s.Description</td>
+                    <td>@s.Prix</td>
+                    <td>
+                        <a asp-page="/Entreprise/Services" asp-route-ServiceId="@s.Id" asp-route-EntrepriseId="@Model.Id" class="btn btn-sm btn-warning">Modifier</a>
+                        <form method="post" asp-page-handler="Delete" style="display:inline;">
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce service ?')">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-page="/Entreprise/Index" asp-route-Id="@Model.Id" class="btn btn-secondary mt-3">⬅ Retour Dashboard</a>
+</div>

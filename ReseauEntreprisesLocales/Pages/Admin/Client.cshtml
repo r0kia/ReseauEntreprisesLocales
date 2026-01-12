@@ -1,0 +1,97 @@
+﻿@page
+@model ReseauEntreprisesLocales.Pages.Admin.ClientModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Gestion des Clients";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">⚙️ Gestion des Clients</h2>
+
+    <!-- Formulaire Ajouter / Modifier -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">@((Model.ClientId.HasValue ? "Modifier" : "Ajouter")) un client</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="ClientId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input class="form-control" asp-for="Nom" placeholder="Nom du client" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input class="form-control" asp-for="Prenom" placeholder="Prénom du client" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" asp-for="Email" placeholder="Email du client" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input class="form-control" asp-for="Telephone" placeholder="Téléphone du client" required />
+                </div>
+
+                <div class="d-flex gap-2">
+                    @if (!Model.ClientId.HasValue)
+                    {
+                        <button type="submit" class="btn btn-success" asp-page-handler="Create">Créer</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-warning" asp-page-handler="Update">Modifier</button>
+                        <a class="btn btn-secondary" href="/Admin/Client">Annuler</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des clients -->
+    <h3 class="mb-3">Liste des clients</h3>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.Clients)
+                {
+                    <tr>
+                        <td>@c.Id</td>
+                        <td>@c.Nom</td>
+                        <td>@c.Prenom</td>
+                        <td>@c.Email</td>
+                        <td>@c.Telephone</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <form method="get" style="display:inline;">
+                                    <input type="hidden" name="ClientId" value="@c.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Modifier</button>
+                                </form>
+                                <form method="post" asp-page-handler="Delete" style="display:inline;">
+                                    <input type="hidden" name="id" value="@c.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce client ?')">Supprimer</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-page="/Admin/Dashboard" class="btn btn-secondary mt-3">⬅ Retour Dashboard</a>
+</div>
